@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rio-red: #8a2232;
+  --color-rio-red-dark: #6e1a27;
+  --color-rio-red-light: #a63345;
+  --color-lotus: #e2c1c0;
+  --color-lotus-soft: #ebd3d2;
+  --color-sea-salt: #f1e6de;
+  --color-sea-salt-light: #f8f2ed;
+  --color-ink: #2c2022;
+  --color-ink-muted: #5a4a4d;
+
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-logo: "Jua", "Montserrat", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-sea-salt);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-sea-salt);
+    color: var(--color-ink);
+  }
+}
+
+/* Subtle custom scrollbar matching the palette */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f1e6de;
+}
+::-webkit-scrollbar-thumb {
+  background: #c89b9e;
+  border-radius: 9999px;
+  border: 2px solid #f1e6de;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8a2232;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
