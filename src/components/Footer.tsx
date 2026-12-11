@@ -9,21 +9,24 @@ export function Footer() {
 
   return (
     <footer className="no-print bg-rio-red text-sea-salt">
-      <div className="mx-auto max-w-6xl px-6 py-12 sm:px-10">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-lotus/20 pb-8 md:flex-row md:items-center">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+        <div className="flex flex-col items-center justify-between gap-7 border-b border-lotus/20 pb-8 text-center md:flex-row md:items-center md:text-left">
           <div>
             <Link
               to="/"
-              className="font-logo text-3xl tracking-wide text-sea-salt-light"
+              className="font-logo text-2xl tracking-wide text-sea-salt-light sm:text-3xl"
             >
               {PROFILE.brand}
             </Link>
-            <p className="mt-2 max-w-sm text-sm text-lotus/90">
+            <p className="mt-2 max-w-sm text-xs leading-relaxed text-lotus/90 sm:text-sm">
               Thoughtful project management, warm visual craft, and dependable web systems.
             </p>
           </div>
 
-          <nav aria-label="Footer Navigation" className="flex flex-wrap gap-6 text-sm font-medium">
+          <nav
+            aria-label="Footer Navigation"
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm font-medium"
+          >
             <Link to="/" className="text-lotus transition-colors hover:text-white">
               Home
             </Link>
@@ -50,7 +53,7 @@ export function Footer() {
               <Mail className="h-4 w-4" />
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/ellenev25"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -78,9 +81,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-xs text-lotus/80 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 text-center text-xs text-lotus/80 sm:flex-row sm:text-left">
           <p>© {new Date().getFullYear()} {PROFILE.firstName} ({PROFILE.brand}). All rights reserved.</p>
-          <p>Crafted with React, Tailwind CSS & Motion.</p>
+          <p>Crafted with React, Tailwind CSS &amp; Motion.</p>
         </div>
       </div>
     </footer>

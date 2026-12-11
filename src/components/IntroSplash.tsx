@@ -69,20 +69,20 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         y: -24,
         transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
       }}
-      className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-sea-salt px-6 pt-24"
+      className="fixed inset-0 z-40 flex min-h-[100svh] flex-col items-center justify-center bg-sea-salt px-5 pt-20 sm:px-8 sm:pt-24"
     >
       {/* Subtle decorative warm glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
-        <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-lotus/35 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-lotus/30 blur-3xl" />
+        <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-lotus/35 blur-3xl sm:h-80 sm:w-80" />
+        <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-lotus/30 blur-3xl sm:h-80 sm:w-80" />
       </div>
 
-      <div className="relative z-10 flex flex-col items-center text-center">
+      <div className="relative z-10 flex max-w-3xl flex-col items-center text-center">
         {/* Line 1: Hi, I am Velen */}
-        <h1 className="min-h-[1.35em] font-sans text-3xl font-medium tracking-tight text-ink sm:text-5xl md:text-[3.25rem]">
+        <h1 className="text-fluid-display min-h-[1.35em] font-sans font-medium tracking-tight text-ink">
           <span>{visiblePrefix}</span>
           <span className="font-bold text-rio-red">{visibleName}</span>
           {showCursorOnLine1 && (
@@ -90,20 +90,20 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
               aria-hidden="true"
               animate={{ opacity: [1, 0, 1] }}
               transition={{ duration: 0.75, repeat: Infinity, ease: 'linear' }}
-              className="ml-1 inline-block h-[0.92em] w-[3px] translate-y-[0.1em] rounded-full bg-rio-red"
+              className="ml-1 inline-block h-[0.9em] w-[3px] translate-y-[0.1em] rounded-full bg-rio-red"
             />
           )}
         </h1>
 
         {/* Line 2: Welcome to my portfolio! */}
-        <p className="mt-6 min-h-[1.5em] font-sans text-2xl font-normal tracking-tight text-ink/90 sm:mt-8 sm:text-4xl md:text-[2.65rem]">
+        <p className="text-fluid-intro-sub mt-4 min-h-[1.5em] font-sans font-normal tracking-tight text-ink/90 sm:mt-7">
           <span>{visibleLine2}</span>
           {showCursorOnLine2 && (
             <motion.span
               aria-hidden="true"
               animate={{ opacity: [1, 0, 1] }}
               transition={{ duration: 0.75, repeat: Infinity, ease: 'linear' }}
-              className="ml-1 inline-block h-[0.88em] w-[3px] translate-y-[0.1em] rounded-full bg-rio-red"
+              className="ml-1 inline-block h-[0.86em] w-[3px] translate-y-[0.1em] rounded-full bg-rio-red"
             />
           )}
         </p>
@@ -114,10 +114,10 @@ export function IntroSplash({ onComplete }: IntroSplashProps) {
         type="button"
         onClick={onComplete}
         initial={{ opacity: 0 }}
-        animate={{ opacity: 0.75 }}
+        animate={{ opacity: 0.8 }}
         whileHover={{ opacity: 1, x: 2 }}
         transition={{ delay: 0.5, duration: 0.4 }}
-        className="group absolute right-6 bottom-8 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rio-red/25 bg-sea-salt-light/80 px-4 py-1.5 text-xs font-medium text-rio-red backdrop-blur-xs transition-colors hover:border-rio-red/60 hover:bg-lotus/40 sm:right-10 sm:bottom-10"
+        className="group absolute right-5 bottom-6 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rio-red/25 bg-sea-salt-light/85 px-4 py-2 text-xs font-semibold text-rio-red backdrop-blur-xs transition-colors hover:border-rio-red/60 hover:bg-lotus/40 sm:right-10 sm:bottom-10"
       >
         Skip intro
         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

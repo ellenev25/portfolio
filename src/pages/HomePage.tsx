@@ -42,34 +42,34 @@ export function HomePage() {
 
   return (
     <div className="bg-sea-salt">
-      {/* HERO SECTION (Image 2 top) — Vertically centered full viewport */}
-      <section className="mx-auto flex min-h-screen max-w-5xl items-center px-6 pt-32 pb-12 sm:pt-36 sm:pb-16">
-        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+      {/* HERO SECTION (Image 2 top) — Centered across mobile, tablet & desktop */}
+      <section className="mx-auto flex min-h-[100svh] max-w-5xl items-center px-4 pt-26 pb-12 sm:px-6 sm:pt-34 sm:pb-14 lg:pt-36 lg:pb-16">
+        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left Hero Copy */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
+            className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left"
           >
             <PillBadge>Welcome to my space!</PillBadge>
 
-            <h1 className="mt-5 font-sans text-4xl font-medium tracking-tight text-ink sm:text-5xl md:text-[3.35rem]">
+            <h1 className="text-fluid-display mt-4 font-sans font-medium tracking-tight text-ink sm:mt-5">
               Hi, I am <span className="font-bold text-rio-red">{PROFILE.firstName}</span>
             </h1>
 
-            <p className="mt-2 font-serif text-2xl font-bold text-ink/80 sm:text-[1.85rem]">
+            <p className="text-fluid-role mt-1.5 font-serif font-bold text-ink/80 sm:mt-2">
               {PROFILE.role}
             </p>
 
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+            <p className="text-fluid-body mt-4 max-w-md text-ink-muted sm:mt-5">
               {PROFILE.shortBio}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex w-full flex-wrap items-center justify-center gap-3 sm:mt-8 sm:gap-4 lg:justify-start">
               <Link
                 to="/projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-rio-red px-6 py-3 text-sm font-bold text-sea-salt shadow-[0_8px_20px_rgba(138,34,50,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-rio-red-dark hover:shadow-[0_12px_24px_rgba(138,34,50,0.28)]"
+                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-rio-red px-5 py-2.5 text-xs font-bold text-sea-salt shadow-[0_8px_20px_rgba(138,34,50,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-rio-red-dark hover:shadow-[0_12px_24px_rgba(138,34,50,0.28)] sm:px-6 sm:py-3 sm:text-sm"
               >
                 <span>View Portfolio</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -77,19 +77,19 @@ export function HomePage() {
 
               <a
                 href="#contact-section"
-                className="inline-flex items-center justify-center rounded-full bg-rio-red px-6 py-3 text-sm font-bold text-sea-salt shadow-[0_8px_20px_rgba(138,34,50,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-rio-red-dark hover:shadow-[0_12px_24px_rgba(138,34,50,0.28)]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-rio-red px-5 py-2.5 text-xs font-bold text-sea-salt shadow-[0_8px_20px_rgba(138,34,50,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-rio-red-dark hover:shadow-[0_12px_24px_rgba(138,34,50,0.28)] sm:px-6 sm:py-3 sm:text-sm"
               >
                 Lets Collaborate!
               </a>
             </div>
           </motion.div>
 
-          {/* Right Hero Tilted Double-Frame Portrait — Real photo + Animated hover reveal */}
+          {/* Right Hero Tilted Double-Frame Portrait — Fluid dimensions across devices */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex justify-center lg:col-span-6 lg:justify-end"
+            className="flex justify-center py-2 lg:col-span-6 lg:justify-end"
           >
             <motion.div
               onMouseEnter={() => setShowAnimatedPortrait(true)}
@@ -104,7 +104,7 @@ export function HomePage() {
                 }
               }}
               aria-label="Hover or tap to switch between Velen's portrait and animated version"
-              className="group relative h-[350px] w-[272px] cursor-pointer sm:h-[400px] sm:w-[310px]"
+              className="group relative aspect-[3/3.85] w-[min(72vw,264px)] cursor-pointer sm:w-[290px] lg:w-[310px]"
             >
               {/* Back tilted frame with second subtle portrait layer */}
               <motion.div
@@ -113,7 +113,7 @@ export function HomePage() {
                   scale: showAnimatedPortrait ? 1.02 : 1,
                 }}
                 transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-                className="absolute inset-0 overflow-hidden rounded-[28px] border border-rio-red/55 bg-lotus/30 shadow-sm"
+                className="absolute inset-0 overflow-hidden rounded-[24px] border border-rio-red/55 bg-lotus/30 shadow-sm sm:rounded-[28px]"
               >
                 <img
                   src={PROFILE.portraitUrl}
@@ -125,7 +125,7 @@ export function HomePage() {
               </motion.div>
 
               {/* Front upright portrait frame */}
-              <div className="relative z-10 h-full w-full overflow-hidden rounded-[26px] border-2 border-rio-red/70 bg-white shadow-[0_14px_38px_rgba(138,34,50,0.14)]">
+              <div className="relative z-10 h-full w-full overflow-hidden rounded-[22px] border-2 border-rio-red/70 bg-white shadow-[0_14px_38px_rgba(138,34,50,0.14)] sm:rounded-[26px]">
                 {/* Base Real Photo (meee.jpg) */}
                 <motion.img
                   src={PROFILE.portraitUrl}
@@ -155,23 +155,26 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ABOUT ME PREVIEW CARD (Image 2 bottom) — Centered in viewport */}
-      <section aria-labelledby="about-preview-heading" className="mx-auto flex min-h-screen max-w-5xl items-center justify-center px-6 py-16 sm:py-20">
+      {/* ABOUT ME PREVIEW CARD (Image 2 bottom) — Centered on desktop, balanced rhythm on mobile */}
+      <section
+        aria-labelledby="about-preview-heading"
+        className="mx-auto flex max-w-5xl items-center justify-center px-4 py-10 sm:px-6 sm:py-16 lg:min-h-[88svh] lg:py-20"
+      >
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.18 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full rounded-[28px] border border-rio-red/40 bg-sea-salt p-7 shadow-[0_10px_34px_rgba(138,34,50,0.06)] sm:p-10 md:p-12"
+          className="w-full rounded-[24px] border border-rio-red/40 bg-sea-salt p-5 shadow-[0_10px_34px_rgba(138,34,50,0.06)] sm:rounded-[28px] sm:p-8 md:p-10 lg:p-12"
         >
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy */}
             <div className="lg:col-span-6">
               <PillBadge>About me!</PillBadge>
 
               <h2
                 id="about-preview-heading"
-                className="mt-5 font-sans text-3xl leading-tight font-medium text-ink sm:text-[2.35rem]"
+                className="text-fluid-h2 mt-4 font-sans font-medium text-ink sm:mt-5"
               >
                 Get to know{' '}
                 <span className="font-serif font-bold text-rio-red">ME</span>
@@ -179,23 +182,23 @@ export function HomePage() {
                 more
               </h2>
 
-              <div className="mt-4 h-1.5 w-24 rounded-full bg-rio-red" />
+              <div className="mt-3.5 h-1.5 w-20 rounded-full bg-rio-red sm:mt-4 sm:w-24" />
 
-              <p className="mt-6 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+              <p className="text-fluid-body mt-5 text-ink-muted sm:mt-6">
                 {PROFILE.aboutBio}
               </p>
 
               <Link
                 to="/about"
-                className="group mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-rio-red transition-colors hover:text-rio-red-dark"
+                className="group mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-rio-red transition-colors hover:text-rio-red-dark sm:mt-6"
               >
                 <span>Read my full story</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
 
-            {/* Right 2x2 Gallery Grid (Image 2 right inside About card) */}
-            <div className="grid grid-cols-2 gap-4 lg:col-span-6">
+            {/* Right 2x2 Gallery Grid */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
               {ABOUT_GALLERY_SLOTS.map((slot, idx) => {
                 const Icon = SLOT_ICONS[idx % SLOT_ICONS.length]
                 return (
@@ -203,11 +206,11 @@ export function HomePage() {
                     key={slot.id}
                     whileHover={{ y: -4, scale: 1.02 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                    className="group relative flex aspect-square flex-col justify-between overflow-hidden rounded-xl border border-rio-red/12 bg-[#ddd8d8]/90 p-4 transition-colors duration-300 hover:border-rio-red/40 hover:bg-lotus/55"
+                    className="group relative flex aspect-square flex-col justify-between overflow-hidden rounded-xl border border-rio-red/12 bg-[#ddd8d8]/90 p-3 transition-colors duration-300 hover:border-rio-red/40 hover:bg-lotus/55 sm:p-4"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sea-salt/90 text-rio-red shadow-xs">
-                        <Icon className="h-4 w-4" />
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sea-salt/90 text-rio-red shadow-xs sm:h-8 sm:w-8">
+                        <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       </span>
                       <span className="text-[10px] font-bold tracking-wider text-rio-red/70 uppercase">
                         0{idx + 1}
@@ -215,10 +218,10 @@ export function HomePage() {
                     </div>
 
                     <div>
-                      <p className="text-xs font-bold text-ink sm:text-sm">
+                      <p className="text-xs leading-tight font-bold text-ink sm:text-sm">
                         {slot.label}
                       </p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-ink-muted opacity-85">
+                      <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-ink-muted opacity-85 sm:text-[11px]">
                         {slot.caption}
                       </p>
                     </div>
@@ -234,20 +237,24 @@ export function HomePage() {
       <ToolkitSection />
 
       {/* SELECTED PROJECTS SECTION (Image 3 bottom) */}
-      <section aria-labelledby="selected-projects-heading" className="mx-auto max-w-5xl px-6 py-16 sm:py-22">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <section aria-labelledby="selected-projects-heading" className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end md:gap-6">
           <div>
             <PillBadge>My Curated Works</PillBadge>
             <h2
               id="selected-projects-heading"
-              className="mt-4 font-serif text-4xl font-bold tracking-tight text-ink sm:text-[2.75rem]"
+              className="text-fluid-h1 mt-3.5 font-serif font-bold tracking-tight text-ink sm:mt-4"
             >
               Selected Projects
             </h2>
           </div>
 
           {/* Filter Pills: All | Graphic Arts | Web Systems */}
-          <div className="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Project categories">
+          <div
+            className="flex flex-wrap items-center gap-2 sm:gap-2.5"
+            role="tablist"
+            aria-label="Project categories"
+          >
             {CATEGORIES.map((category) => {
               const isActive = activeCategory === category
               return (
@@ -257,7 +264,7 @@ export function HomePage() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`cursor-pointer rounded-full px-5 py-2 text-xs font-bold transition-all duration-200 sm:text-sm ${
+                  className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold transition-all duration-200 sm:px-5 sm:py-2 sm:text-sm ${
                     isActive
                       ? 'bg-rio-red text-sea-salt shadow-[0_6px_16px_rgba(138,34,50,0.28)] ring-2 ring-rio-red ring-offset-2 ring-offset-sea-salt'
                       : 'bg-rio-red/80 text-sea-salt/95 hover:bg-rio-red'
@@ -270,9 +277,9 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 items-start gap-8 sm:mt-10 lg:grid-cols-12 lg:gap-10">
           {/* Left Narrative / Dynamic Spotlight Column */}
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-5 lg:col-span-6 lg:space-y-6">
             <AnimatePresence mode="wait">
               {hoveredProject ? (
                 <motion.div
@@ -281,18 +288,18 @@ export function HomePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22 }}
-                  className="rounded-2xl border border-rio-red/25 bg-sea-salt-light/85 p-6 shadow-xs"
+                  className="rounded-2xl border border-rio-red/25 bg-sea-salt-light/85 p-5 shadow-xs sm:p-6"
                 >
                   <span className="text-xs font-bold tracking-wider text-rio-red uppercase">
                     {hoveredProject.category} · {hoveredProject.year}
                   </span>
-                  <h3 className="mt-1 font-serif text-2xl font-bold text-ink">
+                  <h3 className="mt-1 font-serif text-xl font-bold text-ink sm:text-2xl">
                     {hoveredProject.title}
                   </h3>
                   <p className="mt-1 text-xs font-semibold text-rio-red">
                     {hoveredProject.role}
                   </p>
-                  <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+                  <p className="text-fluid-small mt-3.5 text-ink-muted">
                     {hoveredProject.fullDescription}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -313,7 +320,7 @@ export function HomePage() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.22 }}
-                  className="space-y-5 text-sm leading-relaxed text-ink-muted sm:text-[15px]"
+                  className="text-fluid-body space-y-4 text-ink-muted sm:space-y-5"
                 >
                   <p>
                     Across academic capstones and personal explorations, I build structured web
@@ -341,7 +348,7 @@ export function HomePage() {
           </div>
 
           {/* Right 2x2 Checkerboard Grid with Real Project Previews */}
-          <motion.div layout className="grid grid-cols-2 gap-3.5 lg:col-span-6">
+          <motion.div layout className="grid grid-cols-1 gap-3.5 min-[420px]:grid-cols-2 lg:col-span-6">
             <AnimatePresence mode="popLayout">
               {displayedProjects.map((project, index) => {
                 const isRioRedTile = index === 1 || index === 2
@@ -358,12 +365,12 @@ export function HomePage() {
                     onMouseEnter={() => setHoveredProject(project)}
                     onMouseLeave={() => setHoveredProject(null)}
                     onClick={() => setSelectedProject(project)}
-                    className={`group flex aspect-square cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-3 text-left shadow-xs transition-shadow hover:shadow-lg sm:p-3.5 ${getCheckerboardStyle(
+                    className={`group flex aspect-[4/3.6] cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-3 text-left shadow-xs transition-shadow hover:shadow-lg min-[420px]:aspect-square sm:p-3.5 ${getCheckerboardStyle(
                       index,
                     )}`}
                   >
                     {/* Mini screenshot preview inside the checkerboard card */}
-                    <div className="relative h-[56%] w-full overflow-hidden rounded-lg border border-black/10 bg-sea-salt/20">
+                    <div className="relative h-[60%] w-full overflow-hidden rounded-lg border border-black/10 bg-sea-salt/20">
                       <img
                         src={project.imageUrl}
                         alt={project.title}

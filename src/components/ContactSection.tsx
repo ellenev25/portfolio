@@ -28,49 +28,49 @@ export function ContactSection() {
     <section
       id="contact-section"
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-5xl px-6 py-16 sm:py-24"
+      className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:py-24"
     >
-      <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Left Column */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
+          initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
           className="flex flex-col justify-between lg:col-span-6"
         >
-          <div>
+          <div className="text-center lg:text-left">
             <PillBadge>Contact me!</PillBadge>
 
             <h2
               id="contact-heading"
-              className="mt-4 font-sans text-4xl font-extrabold tracking-tight text-ink sm:text-[2.85rem]"
+              className="text-fluid-h1 mt-4 font-sans font-extrabold tracking-tight text-ink"
             >
               Lets Connect
             </h2>
-            <p className="mt-1 font-serif text-4xl font-bold italic text-rio-red sm:text-[2.85rem]">
+            <p className="text-fluid-h1 mt-0.5 font-serif font-bold italic text-rio-red">
               Get in touch.
             </p>
 
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+            <p className="text-fluid-body mx-auto mt-4 max-w-md text-ink-muted lg:mx-0">
               {PROFILE.contactPrompt}
             </p>
           </div>
 
           {/* Rounded Lotus info box matching Image 4 bottom-left */}
-          <div className="mt-8 rounded-[26px] border border-rio-red/45 bg-lotus p-6 shadow-[0_8px_24px_rgba(138,34,50,0.06)] sm:p-7">
+          <div className="mt-7 rounded-[24px] border border-rio-red/45 bg-lotus p-5 shadow-[0_8px_24px_rgba(138,34,50,0.06)] sm:mt-8 sm:rounded-[26px] sm:p-7">
             <div className="space-y-4">
               <div className="flex items-center gap-3.5">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sea-salt text-rio-red shadow-xs">
                   <Mail className="h-4 w-4" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[11px] font-bold tracking-wider text-rio-red uppercase">
                     Email
                   </p>
                   <a
                     href={`mailto:${PROFILE.email}`}
-                    className="text-sm font-semibold text-ink hover:text-rio-red"
+                    className="block truncate text-sm font-semibold text-ink hover:text-rio-red"
                   >
                     {PROFILE.email}
                   </a>
@@ -81,7 +81,7 @@ export function ContactSection() {
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sea-salt text-rio-red shadow-xs">
                   <MapPin className="h-4 w-4" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[11px] font-bold tracking-wider text-rio-red uppercase">
                     Location
                   </p>
@@ -93,7 +93,7 @@ export function ContactSection() {
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sea-salt text-rio-red shadow-xs">
                   <Sparkles className="h-4 w-4" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[11px] font-bold tracking-wider text-rio-red uppercase">
                     Status
                   </p>
@@ -102,9 +102,9 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-2.5 border-t border-rio-red/20 pt-4">
+            <div className="mt-5 flex flex-wrap gap-2.5 border-t border-rio-red/20 pt-4 sm:mt-6">
               <a
-                href="https://github.com"
+                href="https://github.com/ellenev25"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-full bg-sea-salt px-3.5 py-1.5 text-xs font-semibold text-rio-red transition-colors hover:bg-rio-red hover:text-sea-salt"
@@ -127,18 +127,18 @@ export function ContactSection() {
 
         {/* Right Column — Lotus Form Card matching Image 4 */}
         <motion.div
-          initial={{ opacity: 0, x: 20 }}
+          initial={{ opacity: 0, x: 16 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
           className="lg:col-span-6"
         >
-          <div className="flex h-full flex-col justify-center rounded-[28px] border border-rio-red/45 bg-lotus p-7 shadow-[0_10px_30px_rgba(138,34,50,0.08)] sm:p-9">
+          <div className="flex h-full flex-col justify-center rounded-[24px] border border-rio-red/45 bg-lotus p-5 shadow-[0_10px_30px_rgba(138,34,50,0.08)] sm:rounded-[28px] sm:p-8 lg:p-9">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="flex flex-col items-center py-10 text-center"
+                className="flex flex-col items-center py-8 text-center sm:py-10"
               >
                 <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-rio-red text-sea-salt shadow-md">
                   <CheckCircle2 className="h-7 w-7" />
@@ -146,7 +146,7 @@ export function ContactSection() {
                 <h3 className="mt-5 font-serif text-2xl font-bold text-ink">
                   Message Received!
                 </h3>
-                <p className="mt-2 max-w-xs text-sm leading-relaxed text-ink-muted">
+                <p className="text-fluid-small mt-2 max-w-xs text-ink-muted">
                   Thanks for reaching out, <span className="font-semibold text-rio-red">{name}</span>! I&apos;ll get back to you at <span className="font-medium text-ink">{email}</span> soon.
                 </p>
                 <button
@@ -158,7 +158,7 @@ export function ContactSection() {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -217,7 +217,7 @@ export function ContactSection() {
                   type="submit"
                   whileHover={{ scale: 1.015 }}
                   whileTap={{ scale: 0.985 }}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-rio-red py-3.5 text-sm font-bold text-sea-salt shadow-md transition-colors hover:bg-rio-red-dark"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-rio-red py-3.5 text-sm font-bold text-sea-salt shadow-md transition-colors hover:bg-rio-red-dark"
                 >
                   <span>Send Message</span>
                   <Send className="h-4 w-4" />

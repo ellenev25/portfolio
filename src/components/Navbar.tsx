@@ -30,37 +30,46 @@ export function Navbar() {
     setMobileOpen(false)
   }, [location.pathname])
 
+  useEffect(() => {
+    if (!mobileOpen) return
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [mobileOpen])
+
   return (
     <header
       className={`no-print fixed top-0 right-0 left-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isScrolled ? 'px-0 pt-0' : 'px-4 pt-4 sm:px-8 sm:pt-6'
+        isScrolled ? 'px-0 pt-0' : 'px-3 pt-3 sm:px-6 sm:pt-5 lg:px-8 lg:pt-6'
       }`}
     >
       <nav
         aria-label="Primary Navigation"
         className={`mx-auto flex items-center justify-between bg-rio-red text-sea-salt transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isScrolled
-            ? 'max-w-full rounded-none px-6 py-4.5 shadow-[0_6px_24px_rgba(138,34,50,0.22)] sm:px-12 sm:py-5 lg:px-16'
-            : 'max-w-5xl rounded-full px-7 py-4 shadow-[0_14px_36px_rgba(138,34,50,0.28)] sm:px-12 sm:py-5'
+            ? 'max-w-full rounded-none px-4 py-3.5 shadow-[0_6px_24px_rgba(138,34,50,0.22)] sm:px-8 sm:py-4.5 lg:px-16 lg:py-5'
+            : 'max-w-5xl rounded-full px-5 py-3 shadow-[0_12px_32px_rgba(138,34,50,0.28)] sm:px-8 sm:py-4 lg:px-12 lg:py-5'
         }`}
       >
         {/* Wordmark Logo in Jua */}
         <Link
           to="/"
-          className="font-logo text-2xl tracking-wide text-sea-salt-light transition-transform duration-200 hover:scale-[1.03] sm:text-[1.95rem]"
+          className="font-logo text-[1.45rem] tracking-wide text-sea-salt-light transition-transform duration-200 hover:scale-[1.03] sm:text-[1.75rem] lg:text-[1.95rem]"
         >
           {PROFILE.brand}
         </Link>
 
-        {/* Desktop Nav Links */}
-        <ul className="hidden items-center gap-8 md:flex lg:gap-11">
+        {/* Desktop & Tablet Nav Links */}
+        <ul className="hidden items-center gap-6 md:flex lg:gap-11">
           {NAV_LINKS.map((item) => (
             <li key={item.to}>
               <NavLink
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `relative py-1 text-[15px] font-medium tracking-wide transition-colors duration-200 sm:text-base ${
+                  `relative py-1 text-sm font-medium tracking-wide transition-colors duration-200 lg:text-base ${
                     isActive
                       ? 'font-semibold text-white'
                       : 'text-lotus/90 hover:text-white'
@@ -88,7 +97,7 @@ export function Navbar() {
         <div className="hidden items-center md:flex">
           <Link
             to="/cv"
-            className="rounded-full bg-sea-salt px-6 py-2.5 text-sm font-bold text-rio-red shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:translate-y-0 sm:text-[15px]"
+            className="rounded-full bg-sea-salt px-5 py-2 text-sm font-bold text-rio-red shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:translate-y-0 lg:px-6 lg:py-2.5 lg:text-[15px]"
           >
             View CV
           </Link>
@@ -110,22 +119,22 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className={`mx-auto mt-2 overflow-hidden bg-rio-red text-sea-salt shadow-xl md:hidden ${
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className={`mx-auto mt-2 overflow-hidden border border-lotus/15 bg-rio-red text-sea-salt shadow-2xl md:hidden ${
               isScrolled ? 'mx-3 rounded-2xl' : 'max-w-5xl rounded-3xl'
             }`}
           >
-            <div className="flex flex-col gap-1 px-6 py-5">
+            <div className="flex flex-col gap-1 px-4 py-4 sm:px-6 sm:py-5">
               {NAV_LINKS.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `rounded-xl px-4 py-2.5 text-base font-medium transition-colors ${
+                    `flex min-h-[44px] items-center rounded-xl px-4 py-2 text-base font-medium transition-colors ${
                       isActive
                         ? 'bg-white/15 font-semibold text-white'
                         : 'text-lotus hover:bg-white/10 hover:text-white'
@@ -137,7 +146,7 @@ export function Navbar() {
               ))}
               <Link
                 to="/cv"
-                className="mt-3 rounded-full bg-sea-salt px-5 py-2.5 text-center text-sm font-bold text-rio-red transition-colors hover:bg-white"
+                className="mt-2.5 flex min-h-[44px] items-center justify-center rounded-full bg-sea-salt px-5 py-2.5 text-center text-sm font-bold text-rio-red transition-colors hover:bg-white"
               >
                 View CV
               </Link>

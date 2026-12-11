@@ -22,15 +22,15 @@ import { ToolIcon } from '../components/ToolIcons'
 
 export function CvPage() {
   return (
-    <div className="bg-sea-salt pt-36 pb-20 sm:pt-42">
-      <div className="mx-auto max-w-4xl px-6">
-        {/* Top Action Row — Direct Real CV PDF Download (No Print Dialog) */}
-        <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div className="bg-sea-salt pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-42">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        {/* Top Action Row — Direct Real CV PDF Download */}
+        <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6 sm:gap-4">
           <PillBadge>Curriculum Vitae</PillBadge>
           <a
             href={PROFILE.cvPdfUrl}
             download="Velen-V-Adrias-CV.pdf"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-rio-red px-6 py-2.5 text-xs font-bold text-sea-salt shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-rio-red-dark hover:shadow-md sm:text-sm"
+            className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full bg-rio-red px-5 py-2 text-xs font-bold text-sea-salt shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-rio-red-dark hover:shadow-md sm:px-6 sm:py-2.5 sm:text-sm"
           >
             <Download className="h-4 w-4" />
             <span>Save as PDF</span>
@@ -42,40 +42,40 @@ export function CvPage() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="overflow-hidden rounded-[28px] border border-rio-red/40 bg-sea-salt-light shadow-[0_12px_36px_rgba(138,34,50,0.08)]"
+          className="overflow-hidden rounded-[24px] border border-rio-red/40 bg-sea-salt-light shadow-[0_12px_36px_rgba(138,34,50,0.08)] sm:rounded-[28px]"
         >
           {/* CV Header Banner */}
-          <div className="bg-rio-red px-7 py-8 text-sea-salt sm:px-10 sm:py-10">
+          <div className="bg-rio-red px-5 py-7 text-sea-salt sm:px-8 sm:py-9 lg:px-10 lg:py-10">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="font-logo text-xl text-lotus">{PROFILE.brand}</p>
-                <h1 className="mt-1 font-sans text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <p className="font-logo text-lg text-lotus sm:text-xl">{PROFILE.brand}</p>
+                <h1 className="text-fluid-h2 mt-1 font-sans font-bold tracking-tight text-white">
                   {PROFILE.fullName}
                 </h1>
-                <p className="mt-1 font-serif text-xl font-semibold italic text-lotus">
+                <p className="mt-1 font-serif text-base font-semibold italic text-lotus sm:text-xl">
                   {PROFILE.role} · BSIT Student
                 </p>
               </div>
               <div className="space-y-1.5 text-xs text-sea-salt/90 sm:text-right">
-                <p className="inline-flex items-center gap-1.5 sm:justify-end">
-                  <Mail className="h-3.5 w-3.5 text-lotus" />
+                <p className="inline-flex items-center gap-1.5 break-all sm:justify-end">
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-lotus" />
                   <span>{PROFILE.email}</span>
                 </p>
                 <p className="flex items-center gap-1.5 sm:justify-end">
-                  <MapPin className="h-3.5 w-3.5 text-lotus" />
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-lotus" />
                   <span>{PROFILE.location}</span>
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="space-y-8 p-7 sm:p-10">
+          <div className="space-y-7 p-5 sm:space-y-8 sm:p-8 lg:p-10">
             {/* Summary */}
             <section>
-              <h2 className="font-serif text-xl font-bold text-rio-red">
+              <h2 className="font-serif text-lg font-bold text-rio-red sm:text-xl">
                 Profile Summary
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
+              <p className="text-fluid-body mt-2 text-ink-muted">
                 {PROFILE.aboutBio}
               </p>
             </section>
@@ -84,13 +84,13 @@ export function CvPage() {
             <section className="border-t border-rio-red/20 pt-6">
               <div className="flex items-center gap-2 text-rio-red">
                 <GraduationCap className="h-5 w-5" />
-                <h2 className="font-serif text-xl font-bold">Education</h2>
+                <h2 className="font-serif text-lg font-bold sm:text-xl">Education</h2>
               </div>
               <div className="mt-3 space-y-3">
-                <div className="rounded-2xl border border-rio-red/20 bg-sea-salt p-5">
+                <div className="rounded-2xl border border-rio-red/20 bg-sea-salt p-4 sm:p-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
-                      <h3 className="font-sans text-base font-bold text-ink">
+                      <h3 className="font-sans text-sm font-bold text-ink sm:text-base">
                         {PROFILE.education.degree}
                       </h3>
                       <p className="text-xs font-semibold text-rio-red">
@@ -107,7 +107,7 @@ export function CvPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-rio-red/15 bg-sea-salt/70 px-5 py-4">
+                <div className="rounded-2xl border border-rio-red/15 bg-sea-salt/70 px-4 py-3.5 sm:px-5 sm:py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
                       <h3 className="font-sans text-sm font-bold text-ink">
@@ -129,7 +129,7 @@ export function CvPage() {
             <section className="border-t border-rio-red/20 pt-6">
               <div className="flex items-center gap-2 text-rio-red">
                 <Briefcase className="h-5 w-5" />
-                <h2 className="font-serif text-xl font-bold">
+                <h2 className="font-serif text-lg font-bold sm:text-xl">
                   Internship, Leadership &amp; Organizations
                 </h2>
               </div>
@@ -147,7 +147,7 @@ export function CvPage() {
                     <p className="text-xs font-semibold text-ink-muted">
                       {item.organization}
                     </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                    <p className="text-fluid-small mt-1.5 text-ink-muted">
                       {item.description}
                     </p>
                   </div>
@@ -157,10 +157,10 @@ export function CvPage() {
 
             {/* Key Projects */}
             <section className="border-t border-rio-red/20 pt-6">
-              <h2 className="font-serif text-xl font-bold text-rio-red">
+              <h2 className="font-serif text-lg font-bold text-rio-red sm:text-xl">
                 Key Projects
               </h2>
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
                 {PROJECTS.slice(0, 6).map((project) => (
                   <div
                     key={project.id}
@@ -168,7 +168,7 @@ export function CvPage() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-sm font-bold text-ink">{project.title}</h3>
-                      <span className="text-[11px] font-bold text-rio-red">
+                      <span className="shrink-0 text-[11px] font-bold text-rio-red">
                         {project.year}
                       </span>
                     </div>
@@ -189,7 +189,7 @@ export function CvPage() {
                 <div>
                   <div className="flex items-center gap-2 text-rio-red">
                     <Award className="h-5 w-5" />
-                    <h2 className="font-serif text-xl font-bold">Certificates</h2>
+                    <h2 className="font-serif text-lg font-bold sm:text-xl">Certificates</h2>
                   </div>
                   <ul className="mt-3 space-y-2 rounded-2xl border border-rio-red/20 bg-sea-salt p-4 text-xs font-medium text-ink">
                     {CV_CERTIFICATES.map((cert) => (
@@ -204,7 +204,7 @@ export function CvPage() {
                 <div>
                   <div className="flex items-center gap-2 text-rio-red">
                     <BookOpen className="h-5 w-5" />
-                    <h2 className="font-serif text-xl font-bold">Seminars</h2>
+                    <h2 className="font-serif text-lg font-bold sm:text-xl">Seminars</h2>
                   </div>
                   <div className="mt-3 space-y-2.5 rounded-2xl border border-rio-red/20 bg-sea-salt p-4">
                     {CV_SEMINARS.map((group) => (
@@ -228,9 +228,9 @@ export function CvPage() {
             <section className="border-t border-rio-red/20 pt-6">
               <div className="flex items-center gap-2 text-rio-red">
                 <Wrench className="h-5 w-5" />
-                <h2 className="font-serif text-xl font-bold">Toolkit &amp; Skills</h2>
+                <h2 className="font-serif text-lg font-bold sm:text-xl">Toolkit &amp; Skills</h2>
               </div>
-              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
                 {TOOLKIT_BANDS.map((band) => (
                   <div
                     key={band.id}

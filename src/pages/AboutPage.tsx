@@ -25,7 +25,7 @@ import { PillBadge } from '../components/PillBadge'
 
 const SLOT_ICONS = [Layers, Palette, ShieldCheck, Code2]
 
-// 5-column bento layout mirroring Mockup 2 with all 15 unique weeks (W01–W15)
+// Desktop 5-column Bento layout mirroring Mockup 2 with all 15 unique weeks (W01–W15)
 const BENTO_COLUMNS: { week: number; sizeClass: string }[][] = [
   [
     { week: 1, sizeClass: 'min-h-[120px]' },
@@ -75,7 +75,7 @@ function BentoWeekCard({ weekData, sizeClass, isSelected, onSelect }: BentoCardP
       onClick={onSelect}
       whileHover={{ y: -3, scale: 1.01 }}
       whileTap={{ scale: 0.99 }}
-      className={`group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-lg border text-left transition-all duration-200 ${sizeClass} ${
+      className={`group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border text-left transition-all duration-200 ${sizeClass} ${
         isSelected
           ? 'border-rio-red ring-2 ring-rio-red ring-offset-2 ring-offset-sea-salt shadow-md'
           : 'border-rio-red/20 hover:border-rio-red/55 hover:shadow-sm'
@@ -90,7 +90,7 @@ function BentoWeekCard({ weekData, sizeClass, isSelected, onSelect }: BentoCardP
       {/* Top / Main Visual Area */}
       <div
         className={`relative flex flex-1 flex-col justify-between overflow-hidden ${
-          coverImage ? 'min-h-[82px]' : 'p-2.5'
+          coverImage ? 'min-h-[84px]' : 'p-2.5'
         }`}
       >
         {coverImage ? (
@@ -242,26 +242,26 @@ export function AboutPage() {
   const stackOffsets = Array.from({ length: stackDepth }, (_, i) => stackDepth - 1 - i)
 
   return (
-    <div className="bg-sea-salt pb-20">
-      {/* SECTION 1: ABOUT ME CARD (Mockup 1) — Vertically centered */}
+    <div className="bg-sea-salt pb-16 sm:pb-20">
+      {/* SECTION 1: ABOUT ME CARD (Mockup 1) */}
       <section
         aria-labelledby="about-me-heading"
-        className="mx-auto flex min-h-screen max-w-5xl items-center justify-center px-6 pt-32 pb-12 sm:pt-36 sm:pb-16"
+        className="mx-auto flex max-w-5xl items-center justify-center px-4 pt-28 pb-10 sm:px-6 sm:pt-34 sm:pb-14 lg:min-h-[92svh] lg:pt-36 lg:pb-16"
       >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full rounded-[28px] border border-rio-red/40 bg-sea-salt p-7 shadow-[0_10px_34px_rgba(138,34,50,0.06)] sm:p-10 md:p-12"
+          className="w-full rounded-[24px] border border-rio-red/40 bg-sea-salt p-5 shadow-[0_10px_34px_rgba(138,34,50,0.06)] sm:rounded-[28px] sm:p-8 md:p-10 lg:p-12"
         >
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy */}
             <div className="lg:col-span-6">
               <PillBadge>About me!</PillBadge>
 
               <h1
                 id="about-me-heading"
-                className="mt-5 font-sans text-3xl leading-tight font-medium text-ink sm:text-[2.5rem]"
+                className="text-fluid-h2 mt-4 font-sans font-medium text-ink sm:mt-5"
               >
                 Get to know{' '}
                 <span className="font-serif font-bold text-rio-red">ME</span>
@@ -269,15 +269,15 @@ export function AboutPage() {
                 more
               </h1>
 
-              <div className="mt-4 h-1.5 w-24 rounded-full bg-rio-red" />
+              <div className="mt-3.5 h-1.5 w-20 rounded-full bg-rio-red sm:mt-4 sm:w-24" />
 
-              <p className="mt-6 text-sm leading-relaxed text-ink-muted sm:text-[15px]">
+              <p className="text-fluid-body mt-5 text-ink-muted sm:mt-6">
                 {PROFILE.aboutBio}
               </p>
             </div>
 
             {/* Right 2x2 Grid */}
-            <div className="grid grid-cols-2 gap-4 lg:col-span-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
               {ABOUT_GALLERY_SLOTS.map((slot, idx) => {
                 const Icon = SLOT_ICONS[idx % SLOT_ICONS.length]
                 return (
@@ -285,11 +285,11 @@ export function AboutPage() {
                     key={slot.id}
                     whileHover={{ y: -4, scale: 1.02 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                    className="group relative flex aspect-square flex-col justify-between overflow-hidden rounded-xl border border-rio-red/12 bg-[#ddd8d8]/90 p-4 transition-colors duration-300 hover:border-rio-red/40 hover:bg-lotus/55"
+                    className="group relative flex aspect-square flex-col justify-between overflow-hidden rounded-xl border border-rio-red/12 bg-[#ddd8d8]/90 p-3 transition-colors duration-300 hover:border-rio-red/40 hover:bg-lotus/55 sm:p-4"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sea-salt/90 text-rio-red shadow-xs">
-                        <Icon className="h-4 w-4" />
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sea-salt/90 text-rio-red shadow-xs sm:h-8 sm:w-8">
+                        <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       </span>
                       <span className="text-[10px] font-bold tracking-wider text-rio-red/70 uppercase">
                         0{idx + 1}
@@ -297,10 +297,10 @@ export function AboutPage() {
                     </div>
 
                     <div>
-                      <p className="text-xs font-bold text-ink sm:text-sm">
+                      <p className="text-xs leading-tight font-bold text-ink sm:text-sm">
                         {slot.label}
                       </p>
-                      <p className="mt-0.5 text-[11px] leading-snug text-ink-muted opacity-85">
+                      <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-ink-muted opacity-85 sm:text-[11px]">
                         {slot.caption}
                       </p>
                     </div>
@@ -313,7 +313,7 @@ export function AboutPage() {
       </section>
 
       {/* SECTION 2: MY INTERNSHIP JOURNEY — OJT 15 WEEKS (Mockup 2) */}
-      <section aria-labelledby="internship-heading" className="mx-auto max-w-5xl px-6 py-10 sm:py-14">
+      <section aria-labelledby="internship-heading" className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -324,31 +324,31 @@ export function AboutPage() {
           <PillBadge>OJT - 15 Weeks</PillBadge>
           <h2
             id="internship-heading"
-            className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2.55rem]"
+            className="text-fluid-h1 mt-4 font-serif font-semibold tracking-tight text-ink"
           >
             My Internship Journey
           </h2>
-          <p className="mt-1.5 text-xs font-medium text-ink-muted sm:text-sm">
+          <p className="text-fluid-small mt-1.5 font-medium text-ink-muted">
             Select a week to explore
           </p>
 
           {/* Company & Role Context Strip */}
-          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 rounded-full border border-rio-red/20 bg-sea-salt-light/90 px-4 py-1.5 text-[11px] font-medium text-ink-muted">
+          <div className="mt-4 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-2xl border border-rio-red/20 bg-sea-salt-light/90 px-4 py-2 text-[11px] font-medium text-ink-muted sm:rounded-full sm:gap-x-4 sm:py-1.5">
             <span className="inline-flex items-center gap-1.5 font-semibold text-rio-red">
-              <Building2 className="h-3.5 w-3.5" />
+              <Building2 className="h-3.5 w-3.5 shrink-0" />
               {INTERNSHIP_INFO.company}
             </span>
-            <span className="hidden sm:inline text-rio-red/40">•</span>
+            <span className="hidden text-rio-red/40 sm:inline">•</span>
             <span>{INTERNSHIP_INFO.roles}</span>
-            <span className="hidden sm:inline text-rio-red/40">•</span>
+            <span className="hidden text-rio-red/40 sm:inline">•</span>
             <span>{INTERNSHIP_INFO.duration}</span>
           </div>
         </motion.div>
 
         {/* Interactive 15-Week Timeline Progress Pill */}
-        <div className="mt-8">
+        <div className="mt-7 sm:mt-8">
           <div className="relative mx-auto max-w-4xl">
-            <div className="relative h-10 w-full overflow-hidden rounded-full bg-lotus/70 p-1 shadow-inner sm:h-11">
+            <div className="relative h-9 w-full overflow-hidden rounded-full bg-lotus/70 p-1 shadow-inner sm:h-11">
               {/* Animated Deep Rio Red Fill */}
               <motion.div
                 className="absolute top-1 bottom-1 left-1 rounded-full bg-[#6d1422]"
@@ -377,10 +377,10 @@ export function AboutPage() {
                       <span
                         className={`block rounded-full transition-all duration-200 ${
                           isActive
-                            ? 'h-3 w-3 scale-125 bg-white ring-2 ring-lotus'
+                            ? 'h-2.5 w-2.5 scale-125 bg-white ring-2 ring-lotus sm:h-3 sm:w-3'
                             : isFilled
-                              ? 'h-2 w-2 bg-sea-salt/90 group-hover:scale-125'
-                              : 'h-2 w-2 bg-white/85 group-hover:scale-125 group-hover:bg-rio-red'
+                              ? 'h-1.5 w-1.5 bg-sea-salt/90 group-hover:scale-125 sm:h-2 sm:w-2'
+                              : 'h-1.5 w-1.5 bg-white/85 group-hover:scale-125 group-hover:bg-rio-red sm:h-2 sm:w-2'
                         }`}
                       />
                     </button>
@@ -390,7 +390,7 @@ export function AboutPage() {
             </div>
 
             {/* Animated Droplet / Pointer Indicator below active week */}
-            <div className="relative mt-2 h-6 w-full">
+            <div className="relative mt-2 h-5 w-full sm:h-6">
               <AnimatePresence>
                 {selectedWeek !== null && (
                   <motion.div
@@ -402,11 +402,11 @@ export function AboutPage() {
                     className="absolute top-0 flex -translate-x-1/2 flex-col items-center"
                   >
                     <svg
-                      width="18"
-                      height="18"
+                      width="16"
+                      height="16"
                       viewBox="0 0 20 20"
                       aria-hidden="true"
-                      className="text-[#6d1422]"
+                      className="text-[#6d1422] sm:h-[18px] sm:w-[18px]"
                     >
                       <path
                         d="M10 2 C12.8 7.5 16.5 10.8 16.5 14 C16.5 17.3 13.6 19 10 19 C6.4 19 3.5 17.3 3.5 14 C3.5 10.8 7.2 7.5 10 2 Z"
@@ -420,7 +420,7 @@ export function AboutPage() {
           </div>
 
           {/* Active Week Caption Pill or Prompt */}
-          <div className="mt-1 flex flex-wrap items-center justify-center gap-2 text-center text-xs text-ink-muted">
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-2 px-2 text-center text-xs text-ink-muted">
             {currentWeekData ? (
               <>
                 <span className="rounded-full bg-rio-red px-2.5 py-0.5 text-[11px] font-bold text-sea-salt">
@@ -430,14 +430,27 @@ export function AboutPage() {
               </>
             ) : (
               <span className="rounded-full border border-rio-red/25 bg-sea-salt-light px-3.5 py-1 text-[11px] font-medium text-ink-muted">
-                Click any dot on the 15-week scale or any photo below to open that week&apos;s tasks
+                Tap any dot on the 15-week scale or any photo below to open that week&apos;s tasks
               </span>
             )}
           </div>
         </div>
 
-        {/* 15-Week Bento Collage Grid with Real OJT Photos (Mockup 2) */}
-        <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Mobile & Tablet Chronological Collage (2 cols on phones, 3 cols on tablets) */}
+        <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:hidden">
+          {INTERNSHIP_WEEKS.map((weekObj) => (
+            <BentoWeekCard
+              key={weekObj.code}
+              weekData={weekObj}
+              sizeClass="min-h-[145px] sm:min-h-[160px]"
+              isSelected={selectedWeek === weekObj.week}
+              onSelect={() => handleSelectWeek(weekObj.week)}
+            />
+          ))}
+        </div>
+
+        {/* Desktop 5-Column Bento Collage (Mockup 2) */}
+        <div className="mt-7 hidden grid-cols-5 gap-3 lg:grid">
           {BENTO_COLUMNS.map((column, colIdx) => (
             <div key={colIdx} className="flex flex-col gap-3">
               {column.map(({ week, sizeClass }) => {
@@ -468,12 +481,12 @@ export function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto max-w-5xl scroll-mt-24 px-6 pt-14 pb-8 sm:pt-20"
+            className="mx-auto max-w-5xl scroll-mt-24 px-4 pt-12 pb-6 sm:px-6 sm:pt-18 sm:pb-8"
           >
             <div className="relative text-center">
               <h2
                 id="weekly-task-heading"
-                className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2.55rem]"
+                className="text-fluid-h1 font-serif font-semibold tracking-tight text-ink"
               >
                 My Task the Whole Week
               </h2>
@@ -482,7 +495,7 @@ export function AboutPage() {
                 type="button"
                 onClick={handleCloseTasks}
                 aria-label="Hide weekly tasks"
-                className="mt-3 inline-flex cursor-pointer items-center gap-1 rounded-full border border-rio-red/30 bg-sea-salt-light px-3 py-1 text-[11px] font-semibold text-rio-red transition-colors hover:bg-rio-red hover:text-sea-salt sm:absolute sm:top-2 sm:right-0 sm:mt-0"
+                className="mt-3 inline-flex cursor-pointer items-center gap-1 rounded-full border border-rio-red/30 bg-sea-salt-light px-3.5 py-1 text-[11px] font-semibold text-rio-red transition-colors hover:bg-rio-red hover:text-sea-salt sm:absolute sm:top-2 sm:right-0 sm:mt-0"
               >
                 <X className="h-3.5 w-3.5" />
                 <span>Hide</span>
@@ -492,7 +505,7 @@ export function AboutPage() {
               <div
                 role="tablist"
                 aria-label="Select weekday"
-                className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5"
+                className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:mt-6 sm:gap-3"
               >
                 {WEEKDAYS.map((day) => {
                   const isActive = selectedDay === day
@@ -504,7 +517,7 @@ export function AboutPage() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectDay(day)}
-                      className={`cursor-pointer rounded-full px-5 py-2 text-xs font-bold transition-all duration-200 sm:px-6 sm:text-sm ${
+                      className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-200 sm:px-6 sm:py-2 sm:text-sm ${
                         isActive
                           ? 'bg-rio-red text-sea-salt shadow-[0_6px_16px_rgba(138,34,50,0.28)]'
                           : hasBadge
@@ -524,9 +537,9 @@ export function AboutPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.06 }}
-              className="mt-8 rounded-[28px] border border-rio-red/40 bg-sea-salt p-7 shadow-[0_10px_34px_rgba(138,34,50,0.06)] sm:p-10 md:p-12"
+              className="mt-6 rounded-[24px] border border-rio-red/40 bg-sea-salt p-5 shadow-[0_10px_34px_rgba(138,34,50,0.06)] sm:mt-8 sm:rounded-[28px] sm:p-9 lg:p-12"
             >
-              <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                 {/* Left Column: Activities Bullet List */}
                 <div className="lg:col-span-6">
                   <div className="flex flex-wrap items-center gap-2">
@@ -537,18 +550,18 @@ export function AboutPage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-5 font-sans text-3xl leading-tight font-medium text-ink sm:text-[2.45rem]">
+                  <h3 className="text-fluid-h2 mt-4 font-sans font-medium text-ink sm:mt-5">
                     My Activities
                     <br />
                     this{' '}
                     <span className="font-bold text-rio-red">{selectedDay}</span>
                   </h3>
 
-                  <div className="mt-4 h-1.5 w-24 rounded-full bg-rio-red" />
+                  <div className="mt-3.5 h-1.5 w-20 rounded-full bg-rio-red sm:mt-4 sm:w-24" />
 
                   {currentDayLog.location && (
-                    <p className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-rio-red/85">
-                      <MapPin className="h-3.5 w-3.5 shrink-0" />
+                    <p className="mt-4 inline-flex items-start gap-1.5 text-xs font-semibold text-rio-red/85">
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                       <span>{currentDayLog.location}</span>
                     </p>
                   )}
@@ -568,7 +581,7 @@ export function AboutPage() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.25 }}
-                      className="mt-5 list-disc space-y-3 pl-5 text-sm leading-relaxed text-ink-muted sm:text-[15px]"
+                      className="text-fluid-body mt-5 list-disc space-y-2.5 pl-5 text-ink-muted sm:space-y-3"
                     >
                       {currentDayLog.activities.map((activity, idx) => (
                         <li key={idx} className="marker:text-rio-red">
@@ -579,21 +592,21 @@ export function AboutPage() {
                   </AnimatePresence>
                 </div>
 
-                {/* Right Column: Interactive Stacked Photo Deck (Mockup 3 right) */}
+                {/* Right Column: Interactive Stacked Photo Deck — Overflow-safe on small phones */}
                 <div className="flex flex-col items-center justify-center lg:col-span-6">
-                  <div className="relative flex h-[285px] w-full max-w-[360px] items-center justify-center sm:h-[320px] sm:max-w-[395px]">
+                  <div className="relative flex w-full max-w-[360px] items-center justify-center py-6 sm:max-w-[395px] sm:py-8">
                     {/* Soft decorative rotated geometric aura behind stack */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-4 rotate-12 rounded-[36px] border border-rio-red/12"
+                      className="pointer-events-none absolute inset-x-6 inset-y-3 rotate-12 rounded-[32px] border border-rio-red/12"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-4 -rotate-12 rounded-[36px] border border-rio-red/12"
+                      className="pointer-events-none absolute inset-x-6 inset-y-3 -rotate-12 rounded-[32px] border border-rio-red/12"
                     />
 
                     {/* Stacked Overlapping Photo Cards */}
-                    <div className="relative h-[230px] w-[280px] sm:h-[260px] sm:w-[325px]">
+                    <div className="relative aspect-[5/4] w-[min(74vw,290px)] -translate-x-2 sm:w-[320px] sm:-translate-x-2.5">
                       {stackOffsets.map((offset) => {
                         const idx = (photoIndex + offset) % photos.length
                         const photo = photos[idx]
@@ -605,8 +618,8 @@ export function AboutPage() {
                             onClick={isFront ? handleNextPhoto : undefined}
                             initial={false}
                             animate={{
-                              x: offset * 11,
-                              y: -offset * 9,
+                              x: offset * 9,
+                              y: -offset * 7,
                               scale: 1 - offset * 0.025,
                               zIndex: 3 - offset,
                             }}
@@ -626,18 +639,18 @@ export function AboutPage() {
                                   alt={photo.caption}
                                   className="h-full w-full object-cover"
                                 />
-                                <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent px-3.5 pt-8 pb-3 text-left">
-                                  <p className="text-xs font-semibold text-white">
+                                <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent px-3 pt-8 pb-2.5 text-left sm:px-3.5 sm:pb-3">
+                                  <p className="text-[11px] font-semibold text-white sm:text-xs">
                                     {photo.caption}
                                   </p>
                                 </div>
                               </div>
                             ) : (
-                              <div className="flex flex-col items-center justify-center p-5">
-                                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sea-salt/85 text-rio-red/75">
+                              <div className="flex flex-col items-center justify-center p-4 sm:p-5">
+                                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sea-salt/85 text-rio-red/75 sm:h-11 sm:w-11">
                                   <ImageIcon className="h-5 w-5" />
                                 </span>
-                                <p className="mt-3 text-xs font-bold text-ink sm:text-sm">
+                                <p className="mt-2.5 text-xs font-bold text-ink sm:text-sm">
                                   {photo.caption}
                                 </p>
                                 <p className="mt-1 text-[11px] text-ink-muted">
@@ -653,12 +666,12 @@ export function AboutPage() {
 
                   {/* Deck Navigation Controls */}
                   {photos.length > 1 ? (
-                    <div className="mt-3 flex items-center gap-3">
+                    <div className="mt-2 flex items-center gap-3">
                       <button
                         type="button"
                         onClick={handlePrevPhoto}
                         aria-label="Previous photo"
-                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-rio-red/35 bg-sea-salt-light text-rio-red transition-colors hover:bg-rio-red hover:text-sea-salt"
+                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rio-red/35 bg-sea-salt-light text-rio-red transition-colors hover:bg-rio-red hover:text-sea-salt"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -683,13 +696,13 @@ export function AboutPage() {
                         type="button"
                         onClick={handleNextPhoto}
                         aria-label="Next photo"
-                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-rio-red/35 bg-sea-salt-light text-rio-red transition-colors hover:bg-rio-red hover:text-sea-salt"
+                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rio-red/35 bg-sea-salt-light text-rio-red transition-colors hover:bg-rio-red hover:text-sea-salt"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>
                     </div>
                   ) : (
-                    <p className="mt-2 text-xs font-medium text-ink-muted">
+                    <p className="mt-2 text-center text-xs font-medium text-ink-muted">
                       {photos[0]?.caption}
                     </p>
                   )}
