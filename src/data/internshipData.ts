@@ -48,6 +48,34 @@ export const INTERNSHIP_INFO = {
   duration: 'June 22 – October 2, 2026',
   weeksCount: '15 Weeks',
   heroImage: '/ojt/w15-1.jpg',
+  heroImages: [
+    {
+      src: '/ojt/w15-1.jpg',
+      caption: 'Golden Suntec Solutions, Inc. · Final Week Team Photo',
+    },
+    {
+      src: '/ojt/team-v1.jpg',
+      caption: 'Golden Suntec Solutions, Inc. · Ortigas Center Team',
+    },
+  ],
+  companyProductsDetailed: [
+    {
+      name: 'Odoo ERP',
+      subtitle: 'Enterprise resource planning, Sales, Purchase, Inventory & Accounting',
+    },
+    {
+      name: 'Ledger+',
+      subtitle: 'Next-generation accounting, tax computation & financial reporting',
+    },
+    {
+      name: 'HRCapital+',
+      subtitle: 'Human resource management, automated payroll & timekeeping',
+    },
+    {
+      name: 'GEMS',
+      subtitle: 'End-to-end event management, registration & logistics control',
+    },
+  ],
   companyOverview: [
     'Golden Suntec Solutions, Inc. is a Philippine technology company founded over a decade ago in Pasig, Metro Manila, with combined operations dedicated to software engineering and automation. Sworn in as a member of the Philippine Software Industry Association (PSIA), the company delivers Odoo ERP implementations, custom mobile applications, application integration, and enterprise business systems.',
     'Guided by a commitment to orchestrating best-of-breed solutions across business software and home & building automation, the organization builds scalable, global-standard platforms — including Ledger+ (Accounting System), HRCapital+ (HR, Payroll & Timekeeping), and GEMS (Event Management System).',
@@ -61,7 +89,6 @@ export const INTERNSHIP_INFO = {
     'Orca Trece',
     'BSB Quick Wins',
     'JZPB Odoo & MLM',
-    'BIR Accreditation',
     'MACAS Sales & Invoicing',
     'Playwright + Robot Framework QA',
   ],

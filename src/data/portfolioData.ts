@@ -121,24 +121,28 @@ export const ABOUT_GALLERY_SLOTS = [
     label: 'Project Management',
     caption: 'Sprint planning, roadmaps & team syncs',
     accent: 'Software PM',
+    imageUrl: '/ojt/w06-1.jpg',
   },
   {
     id: 'slot-2',
     label: 'Quality Assurance',
     caption: 'Test cases, bug tracking & usability audits',
     accent: 'QA Testing',
+    imageUrl: '/ojt/w04-5.jpg',
   },
   {
     id: 'slot-3',
     label: 'Graphic Design',
     caption: 'Posters, brandboards, slogans & artwork',
     accent: 'Visual Craft',
+    imageUrl: '/assets/graphicArts/photoshop/book_cover.jpg',
   },
   {
     id: 'slot-4',
     label: 'Docs & UI/UX Support',
     caption: 'Requirements, flowcharts & interface feedback',
     accent: 'Documentation',
+    imageUrl: '/assets/ui-ux/viberary.jpg',
   },
 ]
 

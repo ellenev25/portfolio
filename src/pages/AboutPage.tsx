@@ -4,11 +4,10 @@ import {
   ArrowRight,
   Award,
   Briefcase,
-  Code2,
   ExternalLink,
   FileText,
+  FolderKanban,
   GraduationCap,
-  Layers,
   Palette,
   ShieldCheck,
   Users,
@@ -21,7 +20,7 @@ import {
 import { PillBadge } from '../components/PillBadge'
 import { ToolkitSection } from '../components/ToolkitSection'
 
-const SLOT_ICONS = [Layers, Palette, ShieldCheck, Code2]
+const SLOT_ICONS = [FolderKanban, ShieldCheck, Palette, FileText]
 
 const ORGANIZATIONS = [
   {
@@ -80,7 +79,7 @@ export function AboutPage() {
               </p>
             </div>
 
-            {/* Right 2x2 Grid */}
+            {/* Right 2x2 Visual Photo & Icon Grid */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
               {ABOUT_GALLERY_SLOTS.map((slot, idx) => {
                 const Icon = SLOT_ICONS[idx % SLOT_ICONS.length]
@@ -89,22 +88,30 @@ export function AboutPage() {
                     key={slot.id}
                     whileHover={{ y: -4, scale: 1.02 }}
                     transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                    className="group relative flex aspect-square flex-col justify-between overflow-hidden rounded-xl border border-rio-red/12 bg-[#ddd8d8]/90 p-3 transition-colors duration-300 hover:border-rio-red/40 hover:bg-lotus/55 sm:p-4"
+                    className="group relative flex aspect-square flex-col justify-between overflow-hidden rounded-2xl border border-rio-red/25 bg-[#2a181c] p-3 shadow-sm transition-shadow duration-300 hover:border-rio-red/60 hover:shadow-md sm:p-4"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sea-salt/90 text-rio-red shadow-xs sm:h-8 sm:w-8">
-                        <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                    <img
+                      src={slot.imageUrl}
+                      alt={slot.label}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#241014]/92 via-[#241014]/45 to-black/15 transition-opacity duration-300 group-hover:from-[#5e1422]/90" />
+
+                    <div className="relative z-10 flex items-center justify-between">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sea-salt/92 text-rio-red shadow-xs backdrop-blur-xs sm:h-9 sm:w-9">
+                        <Icon className="h-4 w-4" />
                       </span>
-                      <span className="text-[10px] font-bold tracking-wider text-rio-red/70 uppercase">
+                      <span className="rounded-full bg-ink/55 px-2 py-0.5 text-[10px] font-bold tracking-wider text-lotus backdrop-blur-xs">
                         0{idx + 1}
                       </span>
                     </div>
 
-                    <div>
-                      <p className="text-xs leading-tight font-bold text-ink sm:text-sm">
+                    <div className="relative z-10">
+                      <p className="text-xs leading-tight font-bold text-white drop-shadow-xs sm:text-sm">
                         {slot.label}
                       </p>
-                      <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-ink-muted opacity-85 sm:text-[11px]">
+                      <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-lotus/95 sm:text-[11px]">
                         {slot.caption}
                       </p>
                     </div>

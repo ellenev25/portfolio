@@ -21,6 +21,9 @@ import {
   Target,
   Users,
   X,
+  BarChart3,
+  Clock3,
+  Ticket,
 } from 'lucide-react'
 import {
   INTERNSHIP_INFO,
@@ -61,6 +64,7 @@ const BENTO_COLUMNS: { week: number; sizeClass: string }[][] = [
 ]
 
 const ROLE_ICONS = [ShieldCheck, FileSpreadsheet, Users, Cpu]
+const PRODUCT_ICONS = [Layers, BarChart3, Clock3, Ticket]
 
 const HERO_METRICS = [
   { icon: Calendar, value: '15', label: 'Weeks' },
@@ -201,7 +205,11 @@ export function OjtJourneyPage() {
   const [selectedWeek, setSelectedWeek] = useState<number | null>(null)
   const [selectedDay, setSelectedDay] = useState<Weekday>('Monday')
   const [photoIndex, setPhotoIndex] = useState<number>(0)
+  const [heroPhotoIdx, setHeroPhotoIdx] = useState<number>(0)
   const weeklyTasksRef = useRef<HTMLElement | null>(null)
+
+  const heroPhotos = INTERNSHIP_INFO.heroImages
+  const activeHeroPhoto = heroPhotos[heroPhotoIdx] ?? heroPhotos[0]
 
   const currentWeekData =
     selectedWeek !== null
@@ -323,7 +331,7 @@ export function OjtJourneyPage() {
             </div>
           </motion.div>
 
-          {/* Right Framed OJT Photo + 4 Metric Cards */}
+          {/* Right Framed OJT Photo Switcher (2 Team Photos) + 4 Metric Cards */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -336,16 +344,60 @@ export function OjtJourneyPage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-1.5 rotate-1 rounded-[26px] border border-rio-red/30 bg-lotus/40"
               />
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-rio-red/45 bg-ink/10 shadow-[0_14px_34px_rgba(138,34,50,0.12)]">
-                <img
-                  src={INTERNSHIP_INFO.heroImage}
-                  alt="Golden Suntec Solutions Internship Highlight"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent px-4 pt-8 pb-3">
+              <div className="group/hero relative aspect-[16/10] w-full overflow-hidden rounded-[22px] border border-rio-red/45 bg-ink/10 shadow-[0_14px_34px_rgba(138,34,50,0.12)]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeHeroPhoto.src}
+                    src={activeHeroPhoto.src}
+                    alt={activeHeroPhoto.caption}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                    onClick={() => setHeroPhotoIdx((i) => (i + 1) % heroPhotos.length)}
+                    className="h-full w-full cursor-pointer object-cover"
+                  />
+                </AnimatePresence>
+
+                {/* Prev / Next arrows for the 2 team photos */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHeroPhotoIdx((i) => (i - 1 + heroPhotos.length) % heroPhotos.length)
+                  }
+                  aria-label="Previous team photo"
+                  className="absolute top-1/2 left-2.5 z-10 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-sea-salt/90 text-rio-red shadow-md transition-all hover:bg-rio-red hover:text-sea-salt"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeroPhotoIdx((i) => (i + 1) % heroPhotos.length)}
+                  aria-label="Next team photo"
+                  className="absolute top-1/2 right-2.5 z-10 inline-flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-sea-salt/90 text-rio-red shadow-md transition-all hover:bg-rio-red hover:text-sea-salt"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+
+                <div className="pointer-events-none absolute right-0 bottom-0 left-0 flex items-end justify-between gap-2 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent px-4 pt-9 pb-3">
                   <p className="text-xs font-semibold text-sea-salt-light">
-                    {INTERNSHIP_INFO.company} · {INTERNSHIP_INFO.shortLocation}
+                    {activeHeroPhoto.caption}
                   </p>
+                  <div className="pointer-events-auto flex items-center gap-1.5">
+                    {heroPhotos.map((p, idx) => (
+                      <button
+                        key={p.src}
+                        type="button"
+                        onClick={() => setHeroPhotoIdx(idx)}
+                        aria-label={`View team photo ${idx + 1}`}
+                        className={`h-2 cursor-pointer rounded-full transition-all ${
+                          idx === heroPhotoIdx
+                            ? 'w-5 bg-sea-salt'
+                            : 'w-2 bg-sea-salt/50 hover:bg-sea-salt/80'
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -376,7 +428,7 @@ export function OjtJourneyPage() {
         </div>
       </section>
 
-      {/* SECTION 2: ABOUT THE COMPANY — Golden Suntec Solutions, Inc. (No Personal Names) */}
+      {/* SECTION 2: ABOUT THE COMPANY — Redesigned Editorial Showcase (No Personal Names) */}
       <section aria-labelledby="company-heading" className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -390,138 +442,170 @@ export function OjtJourneyPage() {
             id="company-heading"
             className="text-fluid-h1 mt-4 font-serif font-bold tracking-tight text-ink"
           >
-            {INTERNSHIP_INFO.company}
+            Host Organization
           </h2>
-          <div className="mx-auto mt-3.5 h-1.5 w-20 rounded-full bg-rio-red" />
-          <p className="text-fluid-small mx-auto mt-3 max-w-xl text-ink-muted">
-            The Philippine software and automation company where I completed my 15-week OJT.
-          </p>
         </motion.div>
 
-        <div className="mt-9 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-          {/* Left Company Facts Card */}
+        {/* Rich Rio Red Signature Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="relative mt-7 overflow-hidden rounded-[26px] bg-rio-red p-6 text-sea-salt shadow-[0_14px_36px_rgba(138,34,50,0.22)] sm:rounded-[30px] sm:p-8 lg:p-10"
+        >
+          {/* Decorative soft warm glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-lotus/15 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-12 h-56 w-56 rounded-full bg-black/15 blur-3xl"
+          />
+
+          <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-lotus/30 bg-sea-salt font-logo text-2xl tracking-wider text-rio-red shadow-md">
+                {INTERNSHIP_INFO.shortCompany}
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-sea-salt/15 px-3 py-0.5 text-[10px] font-bold tracking-wider text-lotus uppercase backdrop-blur-xs">
+                    <Globe2 className="h-3 w-3" />
+                    PSIA Member
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-sea-salt/15 px-3 py-0.5 text-[10px] font-bold tracking-wider text-lotus uppercase backdrop-blur-xs">
+                    <Building2 className="h-3 w-3" />
+                    10+ Years in Tech
+                  </span>
+                </div>
+                <h3 className="mt-2 font-serif text-2xl font-bold text-white sm:text-3xl">
+                  {INTERNSHIP_INFO.company}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-lotus sm:text-sm">
+                  {INTERNSHIP_INFO.industry}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 rounded-2xl border border-lotus/20 bg-black/15 p-4 text-xs backdrop-blur-xs lg:max-w-xs">
+              <p className="inline-flex items-start gap-2 text-sea-salt-light">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lotus" />
+                <span className="leading-relaxed">{INTERNSHIP_INFO.address}</span>
+              </p>
+              <p className="inline-flex items-center gap-2 border-t border-lotus/15 pt-2 font-semibold text-lotus">
+                <Briefcase className="h-3.5 w-3.5 shrink-0" />
+                <span>{INTERNSHIP_INFO.roles}</span>
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Bottom Editorial Bento Grid */}
+        <div className="mt-5 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
+          {/* Left: Overview + 2x2 Flagship Platforms */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-col justify-between rounded-[26px] border border-rio-red/35 bg-lotus/50 p-6 shadow-[0_8px_24px_rgba(138,34,50,0.06)] sm:p-7 lg:col-span-5"
-          >
-            <div>
-              <div className="flex items-center gap-3.5 border-b border-rio-red/20 pb-5">
-                <div className="flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl bg-rio-red font-logo text-lg tracking-wider text-sea-salt shadow-sm">
-                  {INTERNSHIP_INFO.shortCompany}
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg leading-snug font-bold text-ink">
-                    {INTERNSHIP_INFO.company}
-                  </h3>
-                  <p className="text-xs font-medium text-rio-red">
-                    {INTERNSHIP_INFO.industry}
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-5 space-y-4">
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sea-salt text-rio-red">
-                    <MapPin className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-bold tracking-wider text-rio-red uppercase">
-                      Workplace Location
-                    </p>
-                    <p className="mt-0.5 text-xs leading-relaxed font-semibold text-ink">
-                      {INTERNSHIP_INFO.address}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sea-salt text-rio-red">
-                    <Globe2 className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-bold tracking-wider text-rio-red uppercase">
-                      Industry Affiliation
-                    </p>
-                    <p className="mt-0.5 text-xs font-semibold text-ink">
-                      {INTERNSHIP_INFO.affiliation}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sea-salt text-rio-red">
-                    <Building2 className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <p className="text-[10px] font-bold tracking-wider text-rio-red uppercase">
-                      Core Solutions &amp; Products
-                    </p>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {INTERNSHIP_INFO.flagshipProducts.map((prod) => (
-                        <span
-                          key={prod}
-                          className="rounded-full bg-sea-salt px-2.5 py-0.5 text-[11px] font-semibold text-ink"
-                        >
-                          {prod}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 rounded-2xl border border-rio-red/20 bg-sea-salt/80 px-4 py-3">
-              <p className="text-[10px] font-bold tracking-wider text-rio-red uppercase">
-                Internship Position
-              </p>
-              <p className="mt-0.5 text-xs font-bold text-ink">{INTERNSHIP_INFO.roles}</p>
-            </div>
-          </motion.div>
-
-          {/* Right Company Narrative, Vision & Mission Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.06 }}
-            className="flex flex-col justify-between rounded-[26px] border border-rio-red/30 bg-sea-salt-light p-6 shadow-[0_8px_24px_rgba(138,34,50,0.05)] sm:p-8 lg:col-span-7"
+            className="flex flex-col justify-between rounded-[26px] border border-rio-red/25 bg-sea-salt-light p-6 shadow-xs sm:p-8 lg:col-span-7"
           >
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-rio-red uppercase">
                 <Sparkles className="h-4 w-4" />
-                <span>Company Overview</span>
+                <span>Who They Are &amp; What They Build</span>
               </div>
 
-              <div className="text-fluid-body mt-4 space-y-4 text-ink-muted">
+              <div className="text-fluid-small mt-4 space-y-3.5 text-ink-muted">
                 {INTERNSHIP_INFO.companyOverview.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
             </div>
 
-            {/* Vision & Mission Mini Strips */}
-            <div className="mt-6 grid grid-cols-1 gap-3.5 border-t border-rio-red/15 pt-5 sm:grid-cols-2">
-              <div className="rounded-2xl border border-rio-red/20 bg-sea-salt p-4">
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-rio-red uppercase">
+            {/* 2x2 Flagship Solutions Mini-Cards */}
+            <div className="mt-6 border-t border-rio-red/15 pt-5">
+              <p className="text-[11px] font-bold tracking-wider text-rio-red uppercase">
+                Flagship Platforms &amp; Solutions
+              </p>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {INTERNSHIP_INFO.companyProductsDetailed.map((prod, idx) => {
+                  const Icon = PRODUCT_ICONS[idx % PRODUCT_ICONS.length]
+                  return (
+                    <div
+                      key={prod.name}
+                      className="flex items-start gap-3 rounded-2xl border border-rio-red/18 bg-sea-salt p-3.5 transition-colors hover:border-rio-red/40"
+                    >
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lotus/70 text-rio-red">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold text-ink">{prod.name}</p>
+                        <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">
+                          {prod.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right: Stacked Vision + Mission Editorial Cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.06 }}
+            className="flex flex-col gap-5 lg:col-span-5"
+          >
+            {/* Vision Card — Warm Lotus Editorial */}
+            <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[26px] border border-rio-red/35 bg-lotus p-6 shadow-xs sm:p-7">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-3 right-5 font-serif text-8xl leading-none font-bold text-rio-red/10 select-none"
+              >
+                “
+              </span>
+              <div className="relative z-10">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-rio-red px-3 py-1 text-[10px] font-bold tracking-wider text-sea-salt uppercase">
                   <Compass className="h-3.5 w-3.5" />
-                  <span>Vision</span>
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                  {INTERNSHIP_INFO.vision}
+                  <span>Company Vision</span>
+                </span>
+                <p className="mt-4 font-serif text-base leading-relaxed font-semibold text-ink sm:text-lg">
+                  &ldquo;{INTERNSHIP_INFO.vision}&rdquo;
                 </p>
               </div>
-              <div className="rounded-2xl border border-rio-red/20 bg-sea-salt p-4">
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-rio-red uppercase">
-                  <Target className="h-3.5 w-3.5" />
-                  <span>Mission</span>
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+              <p className="mt-4 text-[11px] font-semibold text-rio-red/85">
+                {INTERNSHIP_INFO.affiliation}
+              </p>
+            </div>
+
+            {/* Mission Card — Sea Salt Light with Rio Red Accent Strip */}
+            <div className="flex flex-1 flex-col justify-between rounded-[26px] border border-rio-red/25 border-l-4 border-l-rio-red bg-sea-salt-light p-6 shadow-xs sm:p-7">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider text-rio-red uppercase">
+                  <Target className="h-4 w-4" />
+                  <span>Company Mission</span>
+                </span>
+                <p className="mt-3 text-xs leading-relaxed text-ink-muted sm:text-sm">
                   {INTERNSHIP_INFO.mission}
                 </p>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
+                {['Software & Automation', 'ERP Implementation', 'Quality Standards'].map(
+                  (pill) => (
+                    <span
+                      key={pill}
+                      className="rounded-full bg-lotus/60 px-2.5 py-0.5 text-[10px] font-bold text-rio-red"
+                    >
+                      {pill}
+                    </span>
+                  ),
+                )}
               </div>
             </div>
           </motion.div>

@@ -21,11 +21,6 @@ export function ProjectsPage() {
     return PROJECTS.filter((project) => project.archiveTags.includes(activeTab))
   }, [activeTab])
 
-  const getTabCount = (tab: ArchiveTab) =>
-    tab === 'All'
-      ? PROJECTS.length
-      : PROJECTS.filter((p) => p.archiveTags.includes(tab)).length
-
   return (
     <div className="bg-sea-salt pt-28 pb-16 sm:pt-36 sm:pb-20 lg:pt-42">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -80,7 +75,7 @@ export function ProjectsPage() {
                   className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-full bg-rio-red px-5 py-2.5 text-xs font-bold text-sea-salt shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-rio-red-dark sm:text-sm"
                 >
                   <Eye className="h-4 w-4" />
-                  <span>Preview System ({FEATURED_PROJECT.gallery.length} screens)</span>
+                  <span>Preview System</span>
                 </button>
               </div>
             </div>
@@ -123,22 +118,13 @@ export function ProjectsPage() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab)}
-                  className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-t-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-colors duration-200 sm:px-6 sm:py-3 sm:text-sm ${
+                  className={`relative inline-flex shrink-0 cursor-pointer items-center rounded-t-2xl px-4 py-2 text-xs font-bold whitespace-nowrap transition-colors duration-200 sm:px-7 sm:py-3 sm:text-sm ${
                     isActive
                       ? 'z-10 -mb-px border-x border-t border-rio-red/25 bg-sea-salt-light text-ink'
                       : 'border-x border-t border-transparent bg-lotus/80 text-ink/75 hover:bg-lotus hover:text-ink'
                   }`}
                 >
                   <span>{tab}</span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                      isActive
-                        ? 'bg-rio-red text-sea-salt'
-                        : 'bg-sea-salt/70 text-rio-red'
-                    }`}
-                  >
-                    {getTabCount(tab)}
-                  </span>
                 </button>
               )
             })}
@@ -214,12 +200,7 @@ export function ProjectsPage() {
                           className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-rio-red px-4 py-2 text-xs font-bold text-sea-salt shadow-xs transition-colors hover:bg-rio-red-dark"
                         >
                           <Eye className="h-3.5 w-3.5" />
-                          <span>
-                            {project.previewLabel}
-                            {project.gallery.length > 1
-                              ? ` (${project.gallery.length})`
-                              : ''}
-                          </span>
+                          <span>{project.previewLabel}</span>
                         </button>
                       </div>
                     </div>
