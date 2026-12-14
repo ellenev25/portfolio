@@ -33,6 +33,9 @@ export function Footer() {
             <Link to="/about" className="text-lotus transition-colors hover:text-white">
               About
             </Link>
+            <Link to="/ojt" className="text-lotus transition-colors hover:text-white">
+              OJT Journey
+            </Link>
             <Link to="/projects" className="text-lotus transition-colors hover:text-white">
               Projects
             </Link>

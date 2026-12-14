@@ -7,6 +7,7 @@ import { PROFILE } from '../data/portfolioData'
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
+  { label: 'OJT Journey', to: '/ojt' },
   { label: 'Projects', to: '/projects' },
   { label: 'Contact', to: '/contact' },
 ]

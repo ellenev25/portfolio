@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import type { MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Layers, Palette, ShieldCheck, Code2 } from 'lucide-react'
 import {
   ABOUT_GALLERY_SLOTS,
@@ -18,11 +19,74 @@ const CATEGORIES: ProjectCategory[] = ['All', 'Graphic Arts', 'Web Systems']
 
 const SLOT_ICONS = [Layers, Palette, ShieldCheck, Code2]
 
+function TypingRoles({ roles }: { roles: string[] }) {
+  const [roleIdx, setRoleIdx] = useState(0)
+  const [charCount, setCharCount] = useState(0)
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    const currentRole = roles[roleIdx] ?? ''
+    let timer: ReturnType<typeof setTimeout>
+
+    if (!isDeleting && charCount < currentRole.length) {
+      timer = setTimeout(() => setCharCount((c) => c + 1), 75)
+    } else if (!isDeleting && charCount === currentRole.length) {
+      timer = setTimeout(() => setIsDeleting(true), 1600)
+    } else if (isDeleting && charCount > 0) {
+      timer = setTimeout(() => setCharCount((c) => c - 1), 42)
+    } else {
+      timer = setTimeout(() => {
+        setIsDeleting(false)
+        setRoleIdx((i) => (i + 1) % roles.length)
+      }, 240)
+    }
+
+    return () => clearTimeout(timer)
+  }, [charCount, isDeleting, roleIdx, roles])
+
+  const visibleRole = (roles[roleIdx] ?? '').slice(0, charCount)
+
+  return (
+    <p
+      aria-live="polite"
+      className="text-fluid-role mt-1.5 inline-flex min-h-[1.45em] items-center font-serif font-bold text-ink/85 sm:mt-2"
+    >
+      <span>{visibleRole}</span>
+      <motion.span
+        aria-hidden="true"
+        animate={{ opacity: [1, 0, 1] }}
+        transition={{ duration: 0.75, repeat: Infinity, ease: 'linear' }}
+        className="ml-1 inline-block h-[0.88em] w-[2.5px] rounded-full bg-rio-red"
+      />
+    </p>
+  )
+}
+
 export function HomePage() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All')
   const [hoveredProject, setHoveredProject] = useState<ProjectItem | null>(null)
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
   const [showAnimatedPortrait, setShowAnimatedPortrait] = useState(false)
+
+  // Subtle 3D tilt motion values for the interactive portrait
+  const rawTiltX = useMotionValue(0)
+  const rawTiltY = useMotionValue(0)
+  const tiltX = useSpring(rawTiltX, { stiffness: 180, damping: 22 })
+  const tiltY = useSpring(rawTiltY, { stiffness: 180, damping: 22 })
+
+  const handlePortraitMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const normX = (e.clientX - rect.left) / rect.width - 0.5
+    const normY = (e.clientY - rect.top) / rect.height - 0.5
+    rawTiltY.set(normX * 10)
+    rawTiltX.set(-normY * 10)
+  }
+
+  const handlePortraitMouseLeave = () => {
+    setShowAnimatedPortrait(false)
+    rawTiltX.set(0)
+    rawTiltY.set(0)
+  }
 
   const displayedProjects = useMemo(() => {
     const filtered =
@@ -50,19 +114,20 @@ export function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col items-center text-center lg:col-span-6 lg:items-start lg:text-left"
+            className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left"
           >
             <PillBadge>Welcome to my space!</PillBadge>
 
-            <h1 className="text-fluid-display mt-4 font-sans font-medium tracking-tight text-ink sm:mt-5">
-              Hi, I am <span className="font-bold text-rio-red">{PROFILE.firstName}</span>
+            <h1 className="mt-4 font-sans text-[clamp(1.75rem,4.3vw,3.05rem)] leading-[1.15] font-medium tracking-tight text-ink sm:mt-5">
+              Hi, I am{' '}
+              <span className="font-bold whitespace-nowrap text-rio-red">
+                {PROFILE.fullName}
+              </span>
             </h1>
 
-            <p className="text-fluid-role mt-1.5 font-serif font-bold text-ink/80 sm:mt-2">
-              {PROFILE.role}
-            </p>
+            <TypingRoles roles={PROFILE.roles} />
 
-            <p className="text-fluid-body mt-4 max-w-md text-ink-muted sm:mt-5">
+            <p className="text-fluid-body mt-4 max-w-lg text-ink-muted sm:mt-5">
               {PROFILE.shortBio}
             </p>
 
@@ -71,7 +136,7 @@ export function HomePage() {
                 to="/projects"
                 className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-rio-red px-5 py-2.5 text-xs font-bold text-sea-salt shadow-[0_8px_20px_rgba(138,34,50,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-rio-red-dark hover:shadow-[0_12px_24px_rgba(138,34,50,0.28)] sm:px-6 sm:py-3 sm:text-sm"
               >
-                <span>View Portfolio</span>
+                <span>View Projects</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
 
@@ -84,16 +149,29 @@ export function HomePage() {
             </div>
           </motion.div>
 
-          {/* Right Hero Tilted Double-Frame Portrait — Fluid dimensions across devices */}
+          {/* Right Hero Tilted Double-Frame Portrait — Subtle interactive float + 3D tilt */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex justify-center py-2 lg:col-span-6 lg:justify-end"
+            style={{ perspective: 950 }}
+            className="flex justify-center py-2 lg:col-span-5 lg:justify-end"
           >
             <motion.div
+              animate={{ y: showAnimatedPortrait ? -4 : [0, -6, 0] }}
+              transition={
+                showAnimatedPortrait
+                  ? { duration: 0.35, ease: 'easeOut' }
+                  : { duration: 5.2, repeat: Infinity, ease: 'easeInOut' }
+              }
+              style={{
+                rotateX: tiltX,
+                rotateY: tiltY,
+                transformStyle: 'preserve-3d',
+              }}
               onMouseEnter={() => setShowAnimatedPortrait(true)}
-              onMouseLeave={() => setShowAnimatedPortrait(false)}
+              onMouseMove={handlePortraitMouseMove}
+              onMouseLeave={handlePortraitMouseLeave}
               onClick={() => setShowAnimatedPortrait((prev) => !prev)}
               role="button"
               tabIndex={0}
@@ -109,10 +187,11 @@ export function HomePage() {
               {/* Back tilted frame with second subtle portrait layer */}
               <motion.div
                 animate={{
-                  rotate: showAnimatedPortrait ? -3 : -6.5,
-                  scale: showAnimatedPortrait ? 1.02 : 1,
+                  rotate: showAnimatedPortrait ? -2.5 : -6.5,
+                  x: showAnimatedPortrait ? 4 : 0,
+                  scale: showAnimatedPortrait ? 1.025 : 1,
                 }}
-                transition={{ type: 'spring', stiffness: 220, damping: 20 }}
+                transition={{ type: 'spring', stiffness: 200, damping: 20 }}
                 className="absolute inset-0 overflow-hidden rounded-[24px] border border-rio-red/55 bg-lotus/30 shadow-sm sm:rounded-[28px]"
               >
                 <img
@@ -125,31 +204,39 @@ export function HomePage() {
               </motion.div>
 
               {/* Front upright portrait frame */}
-              <div className="relative z-10 h-full w-full overflow-hidden rounded-[22px] border-2 border-rio-red/70 bg-white shadow-[0_14px_38px_rgba(138,34,50,0.14)] sm:rounded-[26px]">
+              <motion.div
+                animate={{
+                  boxShadow: showAnimatedPortrait
+                    ? '0 22px 46px rgba(138, 34, 50, 0.22)'
+                    : '0 14px 38px rgba(138, 34, 50, 0.14)',
+                }}
+                transition={{ duration: 0.35 }}
+                className="relative z-10 h-full w-full overflow-hidden rounded-[22px] border-2 border-rio-red/70 bg-sea-salt sm:rounded-[26px]"
+              >
                 {/* Base Real Photo (meee.jpg) */}
                 <motion.img
                   src={PROFILE.portraitUrl}
-                  alt={`${PROFILE.firstName} portrait`}
+                  alt={`${PROFILE.fullName} portrait`}
                   animate={{
                     opacity: showAnimatedPortrait ? 0 : 1,
                     scale: showAnimatedPortrait ? 1.04 : 1,
                   }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0 h-full w-full object-cover object-top"
                 />
 
-                {/* Hover Animated Version (me_animated-version.jpg) */}
+                {/* Hover Animated Version with Sea Salt #f1e6de backdrop */}
                 <motion.img
                   src={PROFILE.animatedPortraitUrl}
-                  alt={`${PROFILE.firstName} animated portrait`}
+                  alt={`${PROFILE.fullName} animated portrait`}
                   animate={{
                     opacity: showAnimatedPortrait ? 1 : 0,
-                    scale: showAnimatedPortrait ? 1 : 0.96,
+                    scale: showAnimatedPortrait ? 1.01 : 0.96,
                   }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 h-full w-full bg-white object-cover object-top"
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 h-full w-full bg-sea-salt object-cover object-top"
                 />
-              </div>
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>

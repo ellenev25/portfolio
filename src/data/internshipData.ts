@@ -37,11 +37,60 @@ export const INTERNSHIP_INFO = {
   internName: 'Velen V. Adrias',
   school: 'Pamantasan ng Lungsod ng Valenzuela',
   college: 'College of Engineering and Information Technology',
-  company: 'Golden Suntec Solutions',
-  address: '30th Floor, The Orient Square Building, Ortigas Center, Pasig City',
-  supervisor: 'Mr. Joselito Malata',
-  roles: 'Quality Assurance Tester & Project Manager Intern',
-  duration: 'June 22 – October 2, 2026 (15 Weeks)',
+  company: 'Golden Suntec Solutions, Inc.',
+  shortCompany: 'GSS',
+  industry: 'Software Development, ERP & Automation',
+  address: '30th Floor, The Orient Square Building, F. Ortigas Jr. Rd., Brgy. San Antonio, Ortigas Center, Pasig City',
+  shortLocation: 'Ortigas Center, Pasig City',
+  affiliation: 'Member, Philippine Software Industry Association (PSIA)',
+  contactEmail: 'inquiry@goldensuntec.net',
+  roles: 'QA Tester & Project Manager Intern',
+  duration: 'June 22 – October 2, 2026',
+  weeksCount: '15 Weeks',
+  heroImage: '/ojt/w15-1.jpg',
+  companyOverview: [
+    'Golden Suntec Solutions, Inc. is a Philippine technology company founded over a decade ago in Pasig, Metro Manila, with combined operations dedicated to software engineering and automation. Sworn in as a member of the Philippine Software Industry Association (PSIA), the company delivers Odoo ERP implementations, custom mobile applications, application integration, and enterprise business systems.',
+    'Guided by a commitment to orchestrating best-of-breed solutions across business software and home & building automation, the organization builds scalable, global-standard platforms — including Ledger+ (Accounting System), HRCapital+ (HR, Payroll & Timekeeping), and GEMS (Event Management System).',
+  ],
+  vision:
+    'A company for the world that brings innovative products and services tailored to the needs of the people, enabling development.',
+  mission:
+    'To grow as a preferred provider of quality technology products and services by continuously improving systems and processes while upholding public safety, environmental protection, and community development.',
+  flagshipProducts: ['Odoo ERP', 'Ledger+', 'HRCapital+', 'GEMS', 'Mobile Apps'],
+  keyProjects: [
+    'Orca Trece',
+    'BSB Quick Wins',
+    'JZPB Odoo & MLM',
+    'BIR Accreditation',
+    'MACAS Sales & Invoicing',
+    'Playwright + Robot Framework QA',
+  ],
+  roleResponsibilities: [
+    {
+      title: 'Quality Assurance & Testing',
+      summary:
+        'Executed functional, regression, and live production smoke testing across Odoo ERP modules (Sales, Purchase, Inventory, Invoicing, Dealers, MLM) and BIR Annex F compliance checklists via OneDev Kanban boards.',
+      tags: ['OneDev QA', 'Smoke Testing', 'Test Cases', 'BIR Annex F'],
+    },
+    {
+      title: 'Project Management & Specs',
+      summary:
+        'Prepared structured project documentation including Functional & Non-Functional Requirements, Use Case Diagrams, System Flowcharts, File Architecture, API Specifications, and ERD Database Schemas.',
+      tags: ['FRD & NFR', 'Use Cases', 'API Specs', 'ERD Schema'],
+    },
+    {
+      title: 'Client Coordination & Manuals',
+      summary:
+        'Participated in onsite Go-Live preparation sessions, translated client feedback into prioritized tickets, and authored step-by-step Odoo user training manuals using Scribe.',
+      tags: ['Go-Live Prep', 'Issue Triage', 'Scribe Guides', 'Training Manuals'],
+    },
+    {
+      title: 'Test Automation & Mentoring',
+      summary:
+        'Studied and demonstrated automated end-to-end testing workflows combining Robot Framework with Playwright, while mentoring incoming junior interns on Odoo navigation and QA practices.',
+      tags: ['Playwright', 'Robot Framework', 'Peer Mentoring', 'Post-Mortem'],
+    },
+  ],
 }
 
 const ORTIGAS = 'Golden Suntec Solutions, Ortigas Center, Pasig City'

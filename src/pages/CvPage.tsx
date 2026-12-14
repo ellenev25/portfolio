@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import {
   Download,
+  ExternalLink,
   Mail,
   MapPin,
   GraduationCap,
@@ -193,9 +194,21 @@ export function CvPage() {
                   </div>
                   <ul className="mt-3 space-y-2 rounded-2xl border border-rio-red/20 bg-sea-salt p-4 text-xs font-medium text-ink">
                     {CV_CERTIFICATES.map((cert) => (
-                      <li key={cert} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rio-red" />
-                        <span>{cert}</span>
+                      <li key={cert.credlyUrl}>
+                        <a
+                          href={cert.credlyUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group flex items-center justify-between gap-2 rounded-xl px-2 py-1.5 transition-colors hover:bg-lotus/40"
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-rio-red" />
+                            <span className="font-semibold text-ink group-hover:text-rio-red">
+                              {cert.title}
+                            </span>
+                          </span>
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0 text-rio-red/75 group-hover:text-rio-red" />
+                        </a>
                       </li>
                     ))}
                   </ul>

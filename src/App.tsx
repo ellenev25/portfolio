@@ -6,6 +6,7 @@ import { Footer } from './components/Footer'
 import { IntroSplash } from './components/IntroSplash'
 import { HomePage } from './pages/HomePage'
 import { AboutPage } from './pages/AboutPage'
+import { OjtJourneyPage } from './pages/OjtJourneyPage'
 import { ProjectsPage } from './pages/ProjectsPage'
 import { ContactPage } from './pages/ContactPage'
 import { CvPage } from './pages/CvPage'
@@ -57,6 +58,7 @@ function PortfolioShell() {
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/ojt" element={<OjtJourneyPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/cv" element={<CvPage />} />
